@@ -14,6 +14,11 @@ reference, so that only samples of the same type can be selected:
 
     class ElectrodeMaterial(ELNSubstance, ProcessedFromMixin):
         precursors = SubSection(section_def=ElectrodeMaterialReference, repeats=True)
+
+Entries whose origin is already given by another relation (ElectrodeSheet:
+chemicals; ElectrodeSample: electrode_sheet) do not use the mixin.
+They add `processing = SubSection(section_def=SampleProcessing)` directly to
+record their own preparation steps (e.g. casting, drying, cutting).
 """
 
 from nomad.datamodel.data import ArchiveSection
@@ -46,8 +51,13 @@ class PrecursorReference(EntityReference):
 
 class SampleProcessing(Process):
     """
-    The processing that turned the precursor(s) into this sample, with its
-    steps and the instruments used.
+    The processing of a sample as an ordered list of steps, with the
+    instruments used.
+
+    Used in two ways: in `ProcessedFromMixin` it describes how the precursor(s)
+    were turned into this sample; used directly as a subsection (e.g.
+    ElectrodeSheet, ElectrodeSample) it describes how this entry itself was
+    made and treated, without precursors.
     """
 
     m_def = Section(

@@ -73,6 +73,7 @@ from .utilities import (
     PrecursorReference,
     ProcessedFromMixin,
     RectangleGeometry,  # noqa: F401 - Re-export for backward compatibility with old data
+    SampleProcessing,
     VolumeAndWeights,
 )
 from .utilities.helpers import (
@@ -615,6 +616,7 @@ class ElectrodeSheet(ELNSubstance):
                 "order": [
                     "name",
                     "casting_procedure",
+                    "processing",
                     "dimensions_and_weights",
                     "elemental_composition",
                     "pure_substance",
@@ -669,6 +671,10 @@ class ElectrodeSheet(ELNSubstance):
             "label": "chemicals",
             "showSectionLabel": True,
         },
+    )
+    processing = SubSection(
+        section_def=SampleProcessing,
+        description="How this electrode sheet was made and treated: ordered steps (e.g. mixing, casting, drying, calendering) and instruments.",
     )
     product_info = SubSection(
         section_def=ProductInfo,
@@ -1009,6 +1015,7 @@ class ElectrodeSample(ELNSubstance):
                 "order": [
                     "name",
                     "electrode_sheet",
+                    "processing",
                     "dimensions_and_weights",
                     "chemicals",
                     "product_info"  
@@ -1031,6 +1038,10 @@ class ElectrodeSample(ELNSubstance):
                 "component": "ReferenceEditQuantity",
                 "showSectionLabel": True,
                },
+    )
+    processing = SubSection(
+        section_def=SampleProcessing,
+        description="How this electrode sample was prepared from the sheet: ordered steps (e.g. cutting, drying) and instruments.",
     )
     dimensions_and_weights = SubSection(
         section_def=DimensionsAndWeights,

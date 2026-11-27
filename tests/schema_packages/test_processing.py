@@ -8,6 +8,8 @@ from nomad.datamodel.metainfo.basesections.v1 import ProcessStep
 from nomad_battery_space.schema_packages.hzb_bs_package import (
     ElectrodeMaterial,
     ElectrodeMaterialReference,
+    ElectrodeSample,
+    ElectrodeSheet,
     ElectrolyteStock,
     ElectrolyteStockReference,
     SeparatorStock,
@@ -96,3 +98,41 @@ def test_derived_by_processing(cls, ref_cls, file_name, name, elements):
     # Elements are taken over from the precursor for search
     assert child.aggregated_elements == elements
     assert archive.results.material.elements == elements
+
+
+# Sheet and sample record their own preparation steps, without precursors
+OWN_PROCESSING = [ElectrodeSheet, ElectrodeSample]
+
+
+@pytest.mark.parametrize('cls', OWN_PROCESSING, ids=lambda c: c.__name__)
+def test_own_processing_without_precursors(cls):
+    assert 'processing' in cls.m_def.all_sub_sections
+    assert cls.m_def.all_sub_sections['processing'].sub_section.section_cls is (
+        SampleProcessing
+    )
+    assert 'precursors' not in cls.m_def.all_sub_sections
+
+
+@pytest.mark.parametrize('cls', OWN_PROCESSING, ids=lambda c: c.__name__)
+def test_existing_entry_loads_without_processing(cls):
+    """Archives stored before the change have no processing and must still load."""
+    data = cls.m_from_dict({'name': 'old entry'})
+    archive = EntryArchive(data=data, metadata=EntryMetadata())
+    normalize_all(archive)
+
+    assert data.name == 'old entry'
+    assert data.processing is None
+
+
+@pytest.mark.parametrize('cls', OWN_PROCESSING, ids=lambda c: c.__name__)
+def test_own_processing_keeps_step_order(cls):
+    names = ['cutting', 'drying', 'calendering']
+    data = cls(
+        name='with processing',
+        processing=SampleProcessing(steps=[ProcessStep(name=n) for n in names]),
+    )
+    archive = EntryArchive(data=data, metadata=EntryMetadata())
+    normalize_all(archive)
+
+    stored = cls.m_from_dict(data.m_to_dict())
+    assert [step.name for step in stored.processing.steps] == names
