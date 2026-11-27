@@ -41,7 +41,6 @@ Geometry support for samples (CircleGeometry, RectangleGeometry, OtherGeometry)
 
 from typing import TYPE_CHECKING
 
-from baseclasses import ProductInfo
 from nomad.datamodel.data import ArchiveSection
 from nomad.datamodel.metainfo.basesections.v1 import (
     ReadableIdentifiers,
@@ -68,6 +67,7 @@ from .utilities import (
     CircleGeometry,  # noqa: F401 - Re-export for backward compatibility with old data
     DimensionsAndWeights,
     GeometricalShape,  # noqa: F401 - Re-export for backward compatibility with old data
+    BS_ProductInfo,
     Notes,
     OtherGeometry,  # noqa: F401 - Re-export for backward compatibility with old data
     PrecursorReference,
@@ -84,6 +84,7 @@ from .utilities.helpers import (
 )
 
 m_package = SchemaPackage()
+
 
 
 # ============================================================================
@@ -139,7 +140,7 @@ class BS_Chemical(ELNSubstance):
         section_def=Notes,
     )
     product_info = SubSection(
-        section_def=ProductInfo,
+        section_def=BS_ProductInfo,
         description="Product information for supplier/commercially purchased chemicals.",
         a_eln={
             "label": "product info / supplier",
@@ -465,7 +466,7 @@ class ElectrodeMaterial(ELNSubstance, ProcessedFromMixin):
         description="Volume and mass information for the synthesized electrode material.",
     )
     product_info = SubSection(
-        section_def=ProductInfo,
+        section_def=BS_ProductInfo,
         description="Product information for supplier/commercially purchased electrode materials.",
         a_eln={
             "label": "product info / supplier",
@@ -677,7 +678,7 @@ class ElectrodeSheet(ELNSubstance):
         description="How this electrode sheet was made and treated: ordered steps (e.g. mixing, casting, drying, calendering) and instruments.",
     )
     product_info = SubSection(
-        section_def=ProductInfo,
+        section_def=BS_ProductInfo,
         description="Product information for supplier/commercially purchased electrode sheets.",
         a_eln={
             "label": "product info / supplier",
@@ -811,7 +812,7 @@ class ElectrolyteStock(ELNSubstance, ProcessedFromMixin):
         },
     )
     product_info = SubSection(
-        section_def=ProductInfo,
+        section_def=BS_ProductInfo,
         description="Product information for supplier/commercially purchased electrolyte stocks.",
         a_eln={
             "label": "product info / supplier",
@@ -941,7 +942,7 @@ class SeparatorStock(ELNSubstance, ProcessedFromMixin):
         },
     )
     product_info = SubSection(
-        section_def=ProductInfo,
+        section_def=BS_ProductInfo,
         description="Product information for supplier/commercially purchased separator stocks.",
         a_eln={
             "label": "product info / supplier",
@@ -1058,7 +1059,7 @@ class ElectrodeSample(ELNSubstance):
         },
     )
     product_info = SubSection(
-        section_def=ProductInfo,
+        section_def=BS_ProductInfo,
         description="Product information for supplier/commercially purchased electrode samples.",
         a_eln={
             "label": "product info / supplier",
@@ -1155,7 +1156,7 @@ class ElectrolyteSample(ELNSubstance):
         description="Volume and mass information for the electrolyte sample.",
     )
     product_info = SubSection(
-        section_def=ProductInfo,
+        section_def=BS_ProductInfo,
         description="Product information for supplier/commercially purchased electrolyte samples.",
         a_eln={
             "label": "product info / supplier",
@@ -1241,7 +1242,7 @@ class SeparatorSample(ELNSubstance):
     )
 
     product_info = SubSection(
-        section_def=ProductInfo,
+        section_def=BS_ProductInfo,
         description="Product information for supplier/commercially purchased separator samples.",
         a_eln={
             "label": "product info / supplier",
@@ -1379,7 +1380,7 @@ class BatterySample(ELNSubstance):
         }
     )
     product_info = SubSection(
-        section_def=ProductInfo,
+        section_def=BS_ProductInfo,
         description="Product information for supplier/commercially purchased batteries or battery assemblies.",
         a_eln={
             "label": "product info / supplier",

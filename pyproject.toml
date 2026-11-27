@@ -148,6 +148,7 @@ hzb_utilities_notes = "nomad_battery_space.schema_packages:hzb_utilities_notes"
 hzb_utilities_geometry = "nomad_battery_space.schema_packages:hzb_utilities_geometry"
 hzb_utilities_dimensions = "nomad_battery_space.schema_packages:hzb_utilities_dimensions"
 hzb_utilities_processing = "nomad_battery_space.schema_packages:hzb_utilities_processing"
+hzb_utilities_product_info = "nomad_battery_space.schema_packages:hzb_utilities_product_info"
 
 changelog_dashboard = "nomad_battery_space.dashboards:changelog_dashboard"
 maintenance_dashboard = "nomad_battery_space.dashboards:maintenance_dashboard"

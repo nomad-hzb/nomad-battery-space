@@ -10,6 +10,7 @@ from .helpers import (
     validate_required,
 )
 from .notes import Notes
+from .product_info import BS_ProductInfo
 from .processing import PrecursorReference, ProcessedFromMixin, SampleProcessing
 from .voila_notebook import BS_VoilaNotebook
 
@@ -25,6 +26,7 @@ __all__ = [
     'PrecursorReference',
     'ProcessedFromMixin',
     'SampleProcessing',
+    'BS_ProductInfo',
     'collect_and_store_elements',
     'create_area_quantity',
     'create_millimeter_quantity',

@@ -104,6 +104,12 @@ def create_product_info_menu(package_name: str, class_name: str) -> Menu:
                 ),
             ),
             MenuItemHistogram(
+                title='Product Amount (pcs)',
+                x=Axis(
+                    search_quantity=f'data.product_info.product_amount#nomad_battery_space.schema_packages.{package_name}.{class_name}'
+                ),
+            ),
+            MenuItemHistogram(
                 title='Shipping Date',
                 x=Axis(
                     search_quantity=f'data.product_info.shipping_date#nomad_battery_space.schema_packages.{package_name}.{class_name}'
