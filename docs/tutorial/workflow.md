@@ -50,7 +50,7 @@ entries that already exist:
 
 | Step | Entry type | Links to |
 |---|---|---|
-| 1 | **Chemical**: purchased substances | – |
+| 1 | **Chemical**: purchased or synthesized substances | – |
 | 2 | **Electrode Material**, **Electrolyte Stock**, **Separator Stock** | Chemicals |
 | 3 | **Electrode Sheet** | Electrode Materials (and Chemicals) |
 | 4 | **Electrode Sample**, **Electrolyte Sample**, **Separator Sample** | The sheet or stock they were cut or taken from |

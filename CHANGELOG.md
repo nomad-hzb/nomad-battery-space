@@ -2,6 +2,23 @@
 
 All notable changes to this plugin will be documented in this file.
 
+## [0.2.6] - 2026-11-26
+
+### Added
+- **Entry type category "HZB Battery"**: All battery entry types are grouped under their own filter chip in the "Create entry" dialog
+- **Dashboards**: New dashboard entry points `changelog_dashboard` ("Changelog") and `maintenance_dashboard` ("Maintenance") that render external Markdown pages (Oasis changelog, maintenance notes) in the NOMAD look, incl. light/dark theme
+  - New dependencies: `httpx`, `markdown-it-py`
+- **Documentation**: New tutorial page "Workflow" describing how to document battery samples step by step
+
+### Changed
+- Documentation: Tutorial overview rewritten; the homepage link points to the HZB battery NOMAD Oasis
+
+### Fixed
+- The entry name of new entries is now the name of the sample instead of the file name (search, project overview, reference selection). Workaround for NOMAD not updating `entry_name` after deriving `name` from the file name; applied to all battery entry types and `BS_Measurement`
+
+### Removed
+- Outdated tutorial pages "Register battery sample" and "Register coin cell sample"
+
 ## [0.2.5] - 2026-11-13
 
 ### Changed
