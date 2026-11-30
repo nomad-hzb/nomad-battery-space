@@ -351,6 +351,12 @@ def create_class_filter_menus(classes: list[ClassInfo]) -> dict[str, Menu]:
                         search_quantity=f'data.pressure#nomad_battery_space.schema_packages.{info.package_name}.{info.class_name}'
                     ),
                 ),
+                MenuItemHistogram(
+                    title='Separator Layers',
+                    x=Axis(
+                        search_quantity=f'data.separator_layers#nomad_battery_space.schema_packages.{info.package_name}.{info.class_name}'
+                    ),
+                ),
             ]
 
         if info.class_name == 'ElectrodeMaterial':

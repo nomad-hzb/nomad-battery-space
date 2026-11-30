@@ -43,3 +43,15 @@ def test_separator_layers_rejects_non_integer():
     cell = BatterySample(lab_id='cell_3', name='invalid')
     with pytest.raises((TypeError, ValueError)):
         cell.separator_layers = 'two'
+
+
+def test_separator_layers_in_coin_cell_search_menu():
+    import json
+
+    from nomad_battery_space.apps.hzb_bat_search_app import class_filter_menus
+
+    menu = json.dumps(class_filter_menus['CoinCellBattery'].model_dump(), default=str)
+    assert (
+        'data.separator_layers#nomad_battery_space.schema_packages.'
+        'hzb_bs_assembly_package.CoinCellBattery'
+    ) in menu
