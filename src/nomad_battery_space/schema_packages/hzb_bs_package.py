@@ -1320,6 +1320,7 @@ class BatterySample(ELNSubstance):
                     "counter_electrode",
                     "reference_electrode",
                     "separator",
+                    "separator_layers",
                     "electrolyte",
                     "procedure_sketch",
                     "aggregated_elements",
@@ -1409,6 +1410,16 @@ class BatterySample(ELNSubstance):
         type=Reference(SeparatorSample.m_def),
         description="The separator sample separating anode and cathode.",
         a_eln={"component": "ReferenceEditQuantity", "showSectionLabel": True},
+    )
+    separator_layers = Quantity(
+        type=int,
+        description="Number of separator layers stacked in this cell. All layers are "
+        "pieces of the referenced separator sample (same material and dimensions).",
+        a_eln={
+            "component": "NumberEditQuantity",
+            "label": "number of separator layers",
+            "props": {"minValue": 1},
+        },
     )
     electrolyte = Quantity(
         links=['https://w3id.org/emmo/domain/electrochemistry#electrochemistry_fb0d9eef_92af_4628_8814_e065ca255d59'],

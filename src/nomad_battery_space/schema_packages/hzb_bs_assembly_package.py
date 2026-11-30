@@ -75,6 +75,7 @@ class CoinCellBattery(BatterySample):
                     "counter_electrode",
                     "reference_electrode",
                     "separator",
+                    "separator_layers",
                     "electrolyte",
                     "product_info"
                 ],
