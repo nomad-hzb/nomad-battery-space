@@ -1,4 +1,8 @@
-from .dimensions import DimensionsAndWeights, VolumeAndWeights
+from .dimensions import (
+    DimensionsAndWeights,
+    ElectrodeDimensionsAndWeights,
+    VolumeAndWeights,
+)
 from .geometry import CircleGeometry, GeometricalShape, OtherGeometry, RectangleGeometry
 from .helpers import (
     collect_and_store_elements,
@@ -17,6 +21,7 @@ from .voila_notebook import BS_VoilaNotebook
 __all__ = [
     'Notes',
     'DimensionsAndWeights',
+    'ElectrodeDimensionsAndWeights',
     'VolumeAndWeights',
     'GeometricalShape',
     'CircleGeometry',

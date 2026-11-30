@@ -66,6 +66,7 @@ from .utilities import (
     BS_VoilaNotebook,  # noqa: F401 - Re-export for package registration
     CircleGeometry,  # noqa: F401 - Re-export for backward compatibility with old data
     DimensionsAndWeights,
+    ElectrodeDimensionsAndWeights,
     GeometricalShape,  # noqa: F401 - Re-export for backward compatibility with old data
     BS_ProductInfo,
     Notes,
@@ -1045,7 +1046,7 @@ class ElectrodeSample(ELNSubstance):
         description="How this electrode sample was prepared from the sheet: ordered steps (e.g. cutting, drying) and instruments.",
     )
     dimensions_and_weights = SubSection(
-        section_def=DimensionsAndWeights,
+        section_def=ElectrodeDimensionsAndWeights,
         description="Geometric shape, dimensions and mass information for the electrode sample.",
     )
     chemicals = SubSection(
@@ -1086,7 +1087,7 @@ class ElectrodeSample(ELNSubstance):
             self.dimensions_and_weights = copy_product_info(
                 self.dimensions_and_weights,
                 self.product_info,
-                DimensionsAndWeights,
+                ElectrodeDimensionsAndWeights,
                 {'mass': 'product_weight'},
             )
         
@@ -1095,7 +1096,7 @@ class ElectrodeSample(ELNSubstance):
             parent_thickness = self.electrode_sheet.dimensions_and_weights.thickness
             if parent_thickness is not None:
                 if not self.dimensions_and_weights:
-                    self.dimensions_and_weights = DimensionsAndWeights()
+                    self.dimensions_and_weights = ElectrodeDimensionsAndWeights()
                 if self.dimensions_and_weights.thickness is None:
                     self.dimensions_and_weights.thickness = parent_thickness
         
@@ -1317,6 +1318,7 @@ class BatterySample(ELNSubstance):
                     "name",
                     "datetime",
                     "working_electrode",
+                    "working_electrode_active_material_mass",
                     "counter_electrode",
                     "reference_electrode",
                     "separator",
@@ -1394,6 +1396,16 @@ class BatterySample(ELNSubstance):
         description="The working electrode sample used in the battery (negative or positive depending on setup).",
         a_eln={"component": "ReferenceEditQuantity", "showSectionLabel": True},
     )
+    working_electrode_active_material_mass = Quantity(
+        type=float,
+        unit="gram",
+        description="Active material mass of the working electrode. Read-only: taken "
+        "from the referenced working electrode sample.",
+        a_eln={
+            "label": "active material mass (working electrode)",
+            "defaultDisplayUnit": "gram",
+        },
+    )
     counter_electrode = Quantity(
         links=['https://w3id.org/emmo/domain/electrochemistry#electrochemistry_871bc4a4_2d17_4b88_9b0f_7ab85f14afea'],
         type=Reference(ElectrodeSample.m_def),
@@ -1438,6 +1450,16 @@ class BatterySample(ELNSubstance):
         # Normalize all referenced battery components to ensure fresh data
         if self.working_electrode:
             self.working_electrode.normalize(archive, logger)
+
+        # Read-only copy, always taken from the working electrode sample
+        dimensions = (
+            self.working_electrode.dimensions_and_weights
+            if self.working_electrode
+            else None
+        )
+        self.working_electrode_active_material_mass = getattr(
+            dimensions, 'active_material_mass', None
+        )
         if self.counter_electrode:
             self.counter_electrode.normalize(archive, logger)
         if self.reference_electrode:

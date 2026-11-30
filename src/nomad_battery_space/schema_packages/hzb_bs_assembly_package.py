@@ -72,6 +72,7 @@ class CoinCellBattery(BatterySample):
                     "case_crimp",
                     "pressure",
                     "working_electrode",
+                    "working_electrode_active_material_mass",
                     "counter_electrode",
                     "reference_electrode",
                     "separator",

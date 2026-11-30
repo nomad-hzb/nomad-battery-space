@@ -324,6 +324,16 @@ def create_class_filter_menus(classes: list[ClassInfo]) -> dict[str, Menu]:
                 ),
             )
 
+        if info.class_name == 'ElectrodeSample':
+            menu.items.append(
+                MenuItemHistogram(
+                    title='Active Material Mass',
+                    x=Axis(
+                        search_quantity=f'data.dimensions_and_weights.active_material_mass#nomad_battery_space.schema_packages.{info.package_name}.{info.class_name}'
+                    ),
+                ),
+            )
+
         if info.class_name == 'ElectrolyteStock':
             menu.items.append(
                 MenuItemTerms(
@@ -349,6 +359,12 @@ def create_class_filter_menus(classes: list[ClassInfo]) -> dict[str, Menu]:
                     title='Pressure',
                     x=Axis(
                         search_quantity=f'data.pressure#nomad_battery_space.schema_packages.{info.package_name}.{info.class_name}'
+                    ),
+                ),
+                MenuItemHistogram(
+                    title='Active Material Mass (WE)',
+                    x=Axis(
+                        search_quantity=f'data.working_electrode_active_material_mass#nomad_battery_space.schema_packages.{info.package_name}.{info.class_name}'
                     ),
                 ),
                 MenuItemHistogram(
