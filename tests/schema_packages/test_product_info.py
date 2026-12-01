@@ -22,9 +22,7 @@ def test_original_product_info_unchanged():
     assert 'product_amount' not in ProductInfo.m_def.all_quantities
 
 
-@pytest.mark.parametrize(
-    'cls', CLASSES_WITH_PRODUCT_INFO, ids=lambda c: c.__name__
-)
+@pytest.mark.parametrize('cls', CLASSES_WITH_PRODUCT_INFO, ids=lambda c: c.__name__)
 def test_all_classes_use_battery_product_info(cls):
     sub_section = cls.m_def.all_sub_sections['product_info']
     assert sub_section.sub_section.section_cls is BS_ProductInfo

@@ -49,9 +49,7 @@ def test_only_electrode_sample_gets_active_material_mass():
 def test_order_lists_every_field_with_active_mass_after_mass():
     order = eln_order(ElectrodeDimensionsAndWeights.m_def)
     section = ElectrodeDimensionsAndWeights.m_def
-    assert sorted(order) == sorted(
-        [*section.all_quantities, *section.all_sub_sections]
-    )
+    assert sorted(order) == sorted([*section.all_quantities, *section.all_sub_sections])
     assert order.index('active_material_mass') == order.index('mass') + 1
 
 
@@ -103,7 +101,9 @@ def test_cell_shows_active_mass_below_working_electrode(cls):
 
 @pytest.mark.parametrize('cls', CELLS, ids=lambda c: c.__name__)
 def test_cell_takes_active_mass_from_working_electrode(cls):
-    cell = normalized(cls(lab_id='c1', name='cell', working_electrode=electrode(0.0094)))
+    cell = normalized(
+        cls(lab_id='c1', name='cell', working_electrode=electrode(0.0094))
+    )
 
     mass = cell.working_electrode_active_material_mass
     assert mass.to('mg').magnitude == pytest.approx(9.4)

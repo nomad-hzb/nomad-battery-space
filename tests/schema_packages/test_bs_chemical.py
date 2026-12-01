@@ -52,7 +52,9 @@ def cycle_errors(chem):
     logger = MagicMock()
     chem.normalize(chem.m_root(), logger)
     return [
-        c.args[0] for c in logger.error.call_args_list if 'refers to itself' in c.args[0]
+        c.args[0]
+        for c in logger.error.call_args_list
+        if 'refers to itself' in c.args[0]
     ]
 
 
@@ -102,8 +104,13 @@ def role_suggestions(cls):
 
 def test_chemical_roles_include_electrode_material_roles():
     old_chemical_roles = {
-        'solvent', 'precursor', 'dopant', 'binder', 'electrolyte salt',
-        'additive', 'other',
+        'solvent',
+        'precursor',
+        'dopant',
+        'binder',
+        'electrolyte salt',
+        'additive',
+        'other',
     }
     material_roles = set(role_suggestions(ActiveMaterialComponent))
     merged = role_suggestions(BS_ChemicalReference)
@@ -228,9 +235,7 @@ def test_self_reference_is_reported_without_recursion():
 def as_raw_file(entry_id, mainfile):
     """A referenced entry as NOMAD loads it from its raw file: no derived `name`."""
     raw = BS_Chemical()
-    EntryArchive(
-        data=raw, metadata=EntryMetadata(entry_id=entry_id, mainfile=mainfile)
-    )
+    EntryArchive(data=raw, metadata=EntryMetadata(entry_id=entry_id, mainfile=mainfile))
     return raw
 
 
@@ -288,7 +293,9 @@ def test_sheet_with_self_referencing_chemical_normalizes():
     """Sheets normalize their chemicals; a cycle there must not recurse."""
     chem = chemical('A', 'C')
     link(chem, chem)
-    sheet = ElectrodeSheet(name='sheet', chemicals=[BS_ChemicalReference(chemical=chem)])
+    sheet = ElectrodeSheet(
+        name='sheet', chemicals=[BS_ChemicalReference(chemical=chem)]
+    )
     archive = normalized(sheet)
 
     assert sheet.aggregated_elements == ['C']

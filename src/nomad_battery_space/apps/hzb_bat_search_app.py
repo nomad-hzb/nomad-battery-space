@@ -108,7 +108,7 @@ hzb_bat_search_app = App(
     columns=[
         Column(quantity='entry_name', selected=True),
         Column(quantity='entry_type', selected=True),
-        Column(quantity='upload_name', title = 'Project name', selected=True),
+        Column(quantity='upload_name', title='Project name', selected=True),
         Column(quantity='authors', selected=True),
         Column(quantity='entry_create_time', selected=True),
     ],

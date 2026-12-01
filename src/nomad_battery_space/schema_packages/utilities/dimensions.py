@@ -44,7 +44,7 @@ class DimensionsAndWeights(ArchiveSection):
 class ElectrodeDimensionsAndWeights(DimensionsAndWeights):
     """
     Dimensions and weights of an electrode sample, extended by the mass of the
-    active material. 
+    active material.
     """
 
     m_def = Section(

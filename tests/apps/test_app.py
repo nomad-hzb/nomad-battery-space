@@ -17,5 +17,4 @@ def test_voila_finder_app():
     assert voila_finder_app.path == 'voila-battery-space'
 
     schema_def = BS_VoilaNotebook.m_def
-    assert schema_def is not None, "BS_VoilaNotebook.m_def should exist"
-    
+    assert schema_def is not None, 'BS_VoilaNotebook.m_def should exist'

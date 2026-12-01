@@ -14,8 +14,8 @@ from .helpers import (
     validate_required,
 )
 from .notes import Notes
-from .product_info import BS_ProductInfo
 from .processing import PrecursorReference, ProcessedFromMixin, SampleProcessing
+from .product_info import BS_ProductInfo
 from .voila_notebook import BS_VoilaNotebook
 
 __all__ = [

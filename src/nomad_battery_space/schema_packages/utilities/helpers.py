@@ -20,13 +20,13 @@ def sync_entry_name(section, archive):
 def copy_product_info(section, product_info, section_class, field_mapping):
     """
     Generic helper to copy product_info fields into a section.
-    
+
     Args:
         section: Target section (will be created if None)
         product_info: Source product info object
         section_class: Class to instantiate if section is None
         field_mapping: Dict mapping {section_field: product_info_field}
-    
+
     Returns:
         Updated section
     """
