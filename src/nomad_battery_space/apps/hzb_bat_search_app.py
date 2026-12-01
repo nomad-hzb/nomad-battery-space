@@ -77,7 +77,7 @@ classes: list[ClassInfo] = [
         False,
         True,
     ),
-    ClassInfo('BS_Chemical', 'Chemical', 'hzb_bs_package', False, False, False, True),
+    ClassInfo('BS_Chemical', 'Chemical', 'hzb_bs_package', False, True, True, True),
 ]
 class_filter_menus: dict[str, Menu] = create_class_filter_menus(classes)
 

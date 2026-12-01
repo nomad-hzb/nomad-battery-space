@@ -22,8 +22,8 @@ Battery Components Package
 Data model for HZB battery components and sample preparation.
 
 Core components:
-- BS_Chemical: Bought-in substances
-- ElectrodeMaterial: Synthesized electrode materials
+- BS_Chemical: Purchased or in-house made substances (synthesis, processing)
+- ElectrodeMaterial: Synthesized electrode materials (replaced by BS_Chemical)
 - ElectrodeSheet: Cast electrode sheets
 - ElectrolyteStock: Electrolyte solutions
 - SeparatorStock: Separator material
@@ -42,6 +42,7 @@ Geometry support for samples (CircleGeometry, RectangleGeometry, OtherGeometry)
 from typing import TYPE_CHECKING
 
 from nomad.datamodel.data import ArchiveSection
+from nomad.datamodel.metainfo.annotations import SchemaAnnotation
 from nomad.datamodel.metainfo.basesections.v1 import (
     ReadableIdentifiers,
     SynthesisMethod,
@@ -80,6 +81,8 @@ from .utilities import (
 from .utilities.helpers import (
     collect_and_store_elements,
     copy_product_info,
+    display_name,
+    find_reference_cycle,
     sync_entry_name,
     validate_required,
 )
@@ -87,71 +90,9 @@ from .utilities.helpers import (
 m_package = SchemaPackage()
 
 
-
 # ============================================================================
 # BATCH COMPONENTS (Pre-Assembly)
 # ============================================================================
-
-class BS_Chemical(ELNSubstance):
-    """
-    A chemical substance purchased from a supplier.
-    
-    This represents the starting material (raw chemical) used as input
-    for creating more complex components like electrode materials or
-    electrolyte stocks.
-    """
-    m_def = Section(
-        categories=[BatteryDataSpaceCategory],
-        links=['http://purl.obolibrary.org/obo/CHEBI_24431'],  
-        label="HZB Battery: Chemical",
-        a_eln={
-            "label": "HZB Battery: Chemical",
-            "entry_type": "Chemical",
-            "hide": ['description'],
-            "properties": {
-                "order": [
-                    "name",
-                    #"creator",
-                    "elemental_composition",
-                    "pure_substance",
-                    "product_info",
-                ],
-                "order_default": [
-                    "substance_identifiers",
-                ]
-            },
-        },
-        a_template=dict(
-            substance_identifiers=dict(),
-        ),
-    )
-
-    # creator = Quantity(
-    #     type=CreatorReference,
-    #     description='Person who created this initial chemical entry.',
-    #     a_eln={
-    #         "component": "AuthorEditQuantity",
-    #         "label": "creator",
-    #     },
-    # )
-
-    # pure_substance = SubSection(section_def=PubChemPureSubstanceSectionCustom)
-
-    notes = SubSection(
-        section_def=Notes,
-    )
-    product_info = SubSection(
-        section_def=BS_ProductInfo,
-        description="Product information for supplier/commercially purchased chemicals.",
-        a_eln={
-            "label": "product info / supplier",
-        },
-    )
-
-    def normalize(self, archive, logger):
-        super().normalize(archive, logger)
-        sync_entry_name(self, archive)
-
 
 class BS_ChemicalReference(ArchiveSection):
     """
@@ -168,8 +109,8 @@ class BS_ChemicalReference(ArchiveSection):
     )
 
     chemical = Quantity(
-        links=['http://purl.obolibrary.org/obo/CHEBI_24431'],  
-        type=Reference(BS_Chemical.m_def),
+        links=['http://purl.obolibrary.org/obo/CHEBI_24431'],
+        type=Reference(SectionProxy('BS_Chemical')),
         description="Reference to the initial chemical substance.",
         a_eln={
             "component": "ReferenceEditQuantity",
@@ -187,12 +128,17 @@ class BS_ChemicalReference(ArchiveSection):
         a_eln=dict(
             component='EnumEditQuantity',
             props=dict(
+                # includes the roles of ActiveMaterialComponent (electrode_materials),
+                # which BS_Chemical replaces
                 suggestions=[
+                    'active material',
+                    'conductive agent',
+                    'binder',
+                    'current collector',
                     'solvent',
+                    'electrolyte salt',
                     'precursor',
                     'dopant',
-                    'binder',
-                    'electrolyte salt',
                     'additive',
                     'other',
                 ]
@@ -334,7 +280,7 @@ class MaterialSynthesisMethodReference(ArchiveSection):
 
 class MaterialSynthesisMethod(SynthesisMethod):
     """
-    Extended synthesis method for material synthesis with publication references.
+    Extended synthesis method for material synthesis with publication references and yield percentage.
 
     """
     
@@ -345,6 +291,7 @@ class MaterialSynthesisMethod(SynthesisMethod):
                 "order": [
                     "steps",
                     "instruments",
+                    "yield_percent",
                     "references",
                 ],
             },
@@ -359,11 +306,160 @@ class MaterialSynthesisMethod(SynthesisMethod):
     #     repeats=True,
     # )
 
+    yield_percent = Quantity(
+        links=['http://purl.obolibrary.org/obo/PATO_0000720'],
+        type=float,
+        description="Synthesis yield percentage.",
+        a_eln={
+            "component": "NumberEditQuantity",
+            "label": "yield",
+            "defaultDisplayUnit": "%",
+            "props": {"minValue": 0, "maxValue": 100},
+        },
+        unit="dimensionless",
+    )
+
     references = SubSection(
         section_def=MaterialSynthesisMethodReference,
         repeats=True,
         description="Publication references related to this synthesis method.",
     )
+
+
+class BS_Chemical(ELNSubstance):
+    """
+    A chemical substance, purchased from a supplier or made in-house.
+
+    Purchased chemicals are described by `product_info`. Chemicals made in-house
+    (e.g. a binder solution, a synthesized or spray-dried active material) list
+    their inputs in `chemicals` and are described by `synthesis` and/or
+    `processing`. They can be used as inputs for electrode sheets, electrolyte
+    stocks or other chemicals.
+
+    Replaces ElectrodeMaterial for new data.
+    """
+    m_def = Section(
+        categories=[BatteryDataSpaceCategory],
+        links=['http://purl.obolibrary.org/obo/CHEBI_24431'],
+        label="HZB Battery: Chemical",
+        a_eln={
+            "label": "HZB Battery: Chemical",
+            "entry_type": "Chemical",
+            "hide": ['description'],
+            "properties": {
+                "order": [
+                    "name",
+                    #"creator",
+                    "synthesis",
+                    "processing",
+                    "volume_and_weights",
+                    "elemental_composition",
+                    "pure_substance",
+                    "chemicals",
+                    "product_info",
+                ],
+                "order_default": [
+                    "substance_identifiers",
+                ]
+            },
+        },
+        a_template=dict(
+            substance_identifiers=dict(),
+        ),
+    )
+
+    # creator = Quantity(
+    #     type=CreatorReference,
+    #     description='Person who created this initial chemical entry.',
+    #     a_eln={
+    #         "component": "AuthorEditQuantity",
+    #         "label": "creator",
+    #     },
+    # )
+
+    # pure_substance = SubSection(section_def=PubChemPureSubstanceSectionCustom)
+
+    chemicals = SubSection(
+        links=['http://purl.obolibrary.org/obo/CHEBI_24431'],
+        section_def=BS_ChemicalReference,
+        repeats=True,
+        description="Input chemicals of the synthesis or processing of this chemical, "
+        "with role and amounts.",
+        a_eln={
+            "label": "chemicals",
+            "showSectionLabel": True,
+        },
+    )
+    synthesis = SubSection(
+        section_def=MaterialSynthesisMethod,
+        description="Synthesis of a chemical made in-house: steps, instruments and "
+        "publication references.",
+    )
+    processing = SubSection(
+        section_def=SampleProcessing,
+        description="Further processing of the input chemicals (e.g. spray drying): "
+        "ordered steps and instruments.",
+    )
+    volume_and_weights = SubSection(
+        section_def=VolumeAndWeights,
+        description="Volume and mass of the chemical. Taken from product info for "
+        "purchased chemicals, unless already filled in.",
+    )
+    aggregated_elements = Quantity(
+        type=str,
+        shape=['*'],
+        description='Chemical elements aggregated from all referenced components for NOMAD search.',
+        a_eln={
+            "label": "aggregated elements",
+        }
+    )
+    notes = SubSection(
+        section_def=Notes,
+    )
+    product_info = SubSection(
+        section_def=BS_ProductInfo,
+        description="Product information for supplier/commercially purchased chemicals.",
+        a_eln={
+            "label": "product info / supplier",
+        },
+    )
+
+    def normalize(self, archive, logger):
+        super().normalize(archive, logger)
+        sync_entry_name(self, archive)
+
+        # Copy supplier/product values into the volume/mass section
+        if self.product_info:
+            self.volume_and_weights = copy_product_info(
+                self.volume_and_weights,
+                self.product_info,
+                VolumeAndWeights,
+                {'mass': 'product_weight', 'volume': 'product_volume'},
+            )
+
+        # `chemicals` refers to the same type, so self-references (A -> A) and
+        # cycles (A -> B -> A) are possible. Referenced chemicals are therefore
+        # only read (their stored aggregated_elements), never normalized again.
+        cycle = find_reference_cycle(self, _input_chemicals)
+        if cycle:
+            names = ' -> '.join(display_name(c) for c in cycle)
+            logger.error(
+                f'Chemical refers to itself via its input chemicals: {names}. '
+                'Remove the circular reference.'
+            )
+
+        # Results are only written for the chemical's own entry, not when it is
+        # normalized from a referencing entry (e.g. an electrode sheet)
+        collect_and_store_elements(
+            self,
+            archive if archive is not None and archive.data is self else None,
+            chemicals=self.chemicals,
+        )
+
+
+def _input_chemicals(chemical):
+    """Referenced input chemicals of a BS_Chemical (for cycle detection)."""
+    return [ref.chemical for ref in (chemical.chemicals or []) if ref.chemical]
 
 
 class ElectrodeMaterialReference(PrecursorReference):
@@ -391,9 +487,15 @@ class ElectrodeMaterial(ELNSubstance, ProcessedFromMixin):
 
     An electrode material can also be derived from another electrode material
     by processing (e.g. spray drying), see `precursors` and `processing`.
+
+    Replaced by BS_Chemical: no new entries can be created. Existing entries
+    stay readable and editable until they are migrated.
     """
     m_def = Section(
         categories=[BatteryDataSpaceCategory],
+        # Hides the type from "Create new entry" in the GUI. Does not block
+        # uploads of archive files.
+        a_schema=SchemaAnnotation(enabled=False),
         label="HZB Battery: Electrode Material",
         a_eln={
             "label": "HZB Battery: Electrode Material",

@@ -389,6 +389,16 @@ def create_class_filter_menus(classes: list[ClassInfo]) -> dict[str, Menu]:
                 ),
             ]
 
+        if info.class_name == 'BS_Chemical':
+            menu.items.append(
+                MenuItemHistogram(
+                    title='Synthesis Yield',
+                    x=Axis(
+                        search_quantity=f'data.synthesis.yield_percent#nomad_battery_space.schema_packages.{info.package_name}.{info.class_name}'
+                    ),
+                ),
+            )
+
         class_filter_menus[info.class_name] = menu
 
     return class_filter_menus
