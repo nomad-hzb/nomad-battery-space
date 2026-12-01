@@ -1,4 +1,8 @@
-from .dimensions import DimensionsAndWeights, VolumeAndWeights
+from .dimensions import (
+    DimensionsAndWeights,
+    ElectrodeDimensionsAndWeights,
+    VolumeAndWeights,
+)
 from .geometry import CircleGeometry, GeometricalShape, OtherGeometry, RectangleGeometry
 from .helpers import (
     collect_and_store_elements,
@@ -11,11 +15,13 @@ from .helpers import (
 )
 from .notes import Notes
 from .processing import PrecursorReference, ProcessedFromMixin, SampleProcessing
+from .product_info import BS_ProductInfo
 from .voila_notebook import BS_VoilaNotebook
 
 __all__ = [
     'Notes',
     'DimensionsAndWeights',
+    'ElectrodeDimensionsAndWeights',
     'VolumeAndWeights',
     'GeometricalShape',
     'CircleGeometry',
@@ -25,6 +31,7 @@ __all__ = [
     'PrecursorReference',
     'ProcessedFromMixin',
     'SampleProcessing',
+    'BS_ProductInfo',
     'collect_and_store_elements',
     'create_area_quantity',
     'create_millimeter_quantity',

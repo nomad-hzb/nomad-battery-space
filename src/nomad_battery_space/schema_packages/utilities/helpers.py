@@ -20,13 +20,13 @@ def sync_entry_name(section, archive):
 def copy_product_info(section, product_info, section_class, field_mapping):
     """
     Generic helper to copy product_info fields into a section.
-    
+
     Args:
         section: Target section (will be created if None)
         product_info: Source product info object
         section_class: Class to instantiate if section is None
         field_mapping: Dict mapping {section_field: product_info_field}
-    
+
     Returns:
         Updated section
     """
@@ -83,6 +83,77 @@ def extract_elements(component, use_aggregated=True):
                 elements.add(str(el))
 
     return elements
+
+
+def _entry_key(section):
+    """Identifies the entry a (possibly referenced) section belongs to."""
+    metadata = getattr(section.m_root(), 'metadata', None)
+    return getattr(metadata, 'entry_id', None) or id(section)
+
+
+def display_name(section):
+    """
+    Name of a (possibly referenced) section for log messages.
+
+    Referenced entries may be loaded from their raw file (e.g. while they are
+    processed in the same upload), where `name` can be missing; then the entry
+    name or the file name is used.
+    """
+    if getattr(section, 'name', None):
+        return section.name
+    metadata = getattr(section.m_root(), 'metadata', None)
+    for value in (
+        getattr(metadata, 'entry_name', None),
+        getattr(metadata, 'mainfile', None),
+    ):
+        if value:
+            return value
+    return '?'
+
+
+def find_reference_cycle(start, get_references, max_depth=20):
+    """
+    Find a chain of references that leads from `start` back to `start`.
+
+    Follows `get_references(section)` depth-first. Each entry is visited once,
+    and the search stops at `max_depth`, so it terminates for any reference
+    graph, also for cycles that do not include `start`. References that cannot
+    be resolved are skipped.
+
+    Args:
+        start: The section to check, e.g. a BS_Chemical being normalized.
+        get_references: Returns the sections directly referenced by a section.
+        max_depth: Maximum length of the followed chain.
+
+    Returns:
+        The cycle as list of sections `[start, ..., start]`, or None.
+    """
+    start_key = _entry_key(start)
+    visited = set()
+
+    def visit(section, path):
+        if len(path) > max_depth:
+            return None
+        try:
+            references = get_references(section)
+        except Exception:  # unresolvable reference, e.g. deleted entry
+            return None
+        for ref in references:
+            key = _entry_key(ref)
+            if key == start_key:
+                # end with `start` itself: a reference to the entry being
+                # processed may resolve to its raw file, which lacks derived
+                # values such as `name`
+                return [*path, start]
+            if key in visited:
+                continue
+            visited.add(key)
+            cycle = visit(ref, [*path, ref])
+            if cycle:
+                return cycle
+        return None
+
+    return visit(start, [start])
 
 
 def validate_required(value, *, name: str) -> None:

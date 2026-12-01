@@ -2,6 +2,39 @@
 
 All notable changes to this plugin will be documented in this file.
 
+## [0.2.6] - 2026-12-01
+
+### Added
+- **Chemicals made in-house**: `BS_Chemical` now also describes chemicals made in-house (e.g. binder solution, synthesized or spray-dried active material)
+  - New subsections `chemicals` (input chemicals with role and amounts), `synthesis` (`MaterialSynthesisMethod`), `processing` (`SampleProcessing`) and `volume_and_weights`
+  - Elements of the input chemicals are aggregated into `aggregated_elements` and the search results
+  - Circular references between chemicals (A → A, A → B → A) are detected and reported as an error
+  - Mass and volume are copied from `product_info` if not set
+  - The roles of chemicals were combined with the roles of `ElectrodeMaterial` components
+- **Synthesis yield**: New quantity `yield_percent` in `MaterialSynthesisMethod`
+- **Processing steps for electrode sheets and samples**: New `processing` subsection (`SampleProcessing`) in `ElectrodeSheet` and `ElectrodeSample` (e.g. casting, drying, calendering, cutting)
+- **Product amount**: New `BS_ProductInfo` (schema package entry point `hzb_utilities_product_info`) with `product_amount` (number of pieces, e.g. a pack of separator sheets); used as `product_info` in all battery entry types
+- **Active material mass**: `ElectrodeSample` has `active_material_mass` in its `dimensions_and_weights` (`ElectrodeDimensionsAndWeights`); battery cells show it as read-only `working_electrode_active_material_mass`, taken from the working electrode
+- **Separator layers**: New quantity `separator_layers` (number of stacked separator layers) in `BatterySample` and `CoinCellBattery`
+- **Search App**: New filters
+  - Chemical: volume/mass, chemical references and synthesis yield
+  - Electrode Sample: active material mass
+  - Battery cells: active material mass of the working electrode, number of separator layers
+  - Product info: product amount
+- **Entry type category "HZB Battery"**: All battery entry types are grouped under their own filter chip in the "Create entry" dialog
+- **Dashboards**: New dashboard entry points `changelog_dashboard` ("Changelog") and `maintenance_dashboard` ("Maintenance") that render external Markdown pages (Oasis changelog, maintenance notes) in the NOMAD look, incl. light/dark theme
+  - New dependencies: `httpx`, `markdown-it-py`
+- **Documentation**: New tutorial page "Workflow" describing how to document battery samples step by step
+
+### Changed
+- `ElectrodeMaterial` is replaced by `BS_Chemical` and hidden from "Create entry"; existing entries stay readable and editable until they are migrated
+- Documentation: Tutorial overview rewritten; the homepage link points to the HZB battery NOMAD Oasis
+### Fixed
+- The entry name of new entries is now the name of the sample instead of the file name (search, project overview, reference selection). Workaround for NOMAD not updating `entry_name` after deriving `name` from the file name; applied to all battery entry types and `BS_Measurement`
+
+### Removed
+- Outdated tutorial pages "Register battery sample" and "Register coin cell sample"
+
 ## [0.2.5] - 2026-11-13
 
 ### Changed

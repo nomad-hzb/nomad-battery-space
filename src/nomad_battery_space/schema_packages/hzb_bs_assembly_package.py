@@ -48,44 +48,49 @@ m_package = SchemaPackage()
 class CoinCellBattery(BatterySample):
     """
     Coin cell battery assembly with specific coin cell parameters.
-    
+
     This extends BatterySample with coin cell-specific assembly parameters
     like case type and crimping method/pressure.
-    
+
     Battery components (electrodes, separator, electrolyte) are inherited
     from the BatterySample base class.
     """
+
     m_def = Section(
         categories=[BatteryDataSpaceCategory],
-        links=['https://w3id.org/emmo/domain/battery#battery_b7fdab58_6e91_4c84_b097_b06eff86a124'],
-        label="HZB Battery: Coin Cell",
+        links=[
+            'https://w3id.org/emmo/domain/battery#battery_b7fdab58_6e91_4c84_b097_b06eff86a124'
+        ],
+        label='HZB Battery: Coin Cell',
         a_eln={
-            "label": "HZB Battery: Coin Cell",
-            "entry_type": "CoinCell",
-            "hide": ['pure_substance','elemental_composition', 'description'],
-            "properties": {
-                "order": [
-                    "lab_id",
-                    "name",
-                    "datetime",
-                    "case_id",
-                    "case_crimp",
-                    "pressure",
-                    "working_electrode",
-                    "counter_electrode",
-                    "reference_electrode",
-                    "separator",
-                    "electrolyte",
-                    "product_info"
+            'label': 'HZB Battery: Coin Cell',
+            'entry_type': 'CoinCell',
+            'hide': ['pure_substance', 'elemental_composition', 'description'],
+            'properties': {
+                'order': [
+                    'lab_id',
+                    'name',
+                    'datetime',
+                    'case_id',
+                    'case_crimp',
+                    'pressure',
+                    'working_electrode',
+                    'working_electrode_active_material_mass',
+                    'counter_electrode',
+                    'reference_electrode',
+                    'separator',
+                    'separator_layers',
+                    'electrolyte',
+                    'product_info',
                 ],
-                "order_default": [
-                    "substance_identifiers",
-                ]
+                'order_default': [
+                    'substance_identifiers',
+                ],
             },
         },
         a_template=dict(
             substance_identifiers=dict(),
-            case_crimp="manual", # TODO: remove from here after the issue is fixed @FAIRmat
+            case_crimp='manual',  # TODO: remove from here after the issue is fixed @FAIRmat
         ),
     )
 
@@ -94,14 +99,14 @@ class CoinCellBattery(BatterySample):
     case_id = Quantity(
         type=str,
         description=(
-            "Coin cell case identifier based on standardized or non-standardized dimensions.\n\n"
-            "Enter the numeric code with first two digits indicating nominal diameter and last two digits indicating nominal height.\n"
-            "- 2032: 20 mm diameter, 3.2 mm height.\n"
-            "- 2025: 20 mm diameter, 2.5 mm height.\n"
-            "- operando: self-constructed operando cells for in-situ measurements"
+            'Coin cell case identifier based on standardized or non-standardized dimensions.\n\n'
+            'Enter the numeric code with first two digits indicating nominal diameter and last two digits indicating nominal height.\n'
+            '- 2032: 20 mm diameter, 3.2 mm height.\n'
+            '- 2025: 20 mm diameter, 2.5 mm height.\n'
+            '- operando: self-constructed operando cells for in-situ measurements'
         ),
         a_eln=dict(
-            label="case-id",
+            label='case-id',
             component='EnumEditQuantity',
             props=dict(
                 suggestions=[
@@ -113,33 +118,34 @@ class CoinCellBattery(BatterySample):
         ),
     )
 
-    CaseCrimpEnum = Enum(["manual", "automatic"])
+    CaseCrimpEnum = Enum(['manual', 'automatic'])
     case_crimp = Quantity(
         type=CaseCrimpEnum,
-        description="Method used to seal/crimp the coin cell case.",
-        a_eln={"component": "EnumEditQuantity", 
-               "label": "case-crimp",   
-               "default": "manual",
-            }
+        description='Method used to seal/crimp the coin cell case.',
+        a_eln={
+            'component': 'EnumEditQuantity',
+            'label': 'case-crimp',
+            'default': 'manual',
+        },
     )
 
     pressure = Quantity(
         type=float,
-        unit="MPa",
-        description="Applied pressure during crimping (for automatic crimping).",
+        unit='MPa',
+        description='Applied pressure during crimping (for automatic crimping).',
         a_eln={
-            "component": "NumberEditQuantity",
-            "label": "pressure (automatic only)",
-            "defaultDisplayUnit": "MPa",
+            'component': 'NumberEditQuantity',
+            'label': 'pressure (automatic only)',
+            'defaultDisplayUnit': 'MPa',
         },
     )
 
     def normalize(self, archive: 'EntryArchive', logger: 'BoundLogger') -> None:
-        
+
         super().normalize(archive, logger)
-        
+
         # set pressure to None if manual crimping is used
-        if self.case_crimp == "manual":
+        if self.case_crimp == 'manual':
             self.pressure = None
 
 

@@ -96,6 +96,8 @@ def create_markdown_app(source_url: str, cache_seconds: int = 600) -> FastAPI:
     async def index(request: Request):
         # root_path is where NOMAD mounted this app, e.g. .../dashboards/<id>
         base = request.scope.get('root_path', '').rstrip('/')
-        return _PAGE.format(base=base, content=await render(), source=escape(source_url))
+        return _PAGE.format(
+            base=base, content=await render(), source=escape(source_url)
+        )
 
     return app

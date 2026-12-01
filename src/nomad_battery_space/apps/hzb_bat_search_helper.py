@@ -104,6 +104,12 @@ def create_product_info_menu(package_name: str, class_name: str) -> Menu:
                 ),
             ),
             MenuItemHistogram(
+                title='Product Amount (pcs)',
+                x=Axis(
+                    search_quantity=f'data.product_info.product_amount#nomad_battery_space.schema_packages.{package_name}.{class_name}'
+                ),
+            ),
+            MenuItemHistogram(
                 title='Shipping Date',
                 x=Axis(
                     search_quantity=f'data.product_info.shipping_date#nomad_battery_space.schema_packages.{package_name}.{class_name}'
@@ -318,6 +324,16 @@ def create_class_filter_menus(classes: list[ClassInfo]) -> dict[str, Menu]:
                 ),
             )
 
+        if info.class_name == 'ElectrodeSample':
+            menu.items.append(
+                MenuItemHistogram(
+                    title='Active Material Mass',
+                    x=Axis(
+                        search_quantity=f'data.dimensions_and_weights.active_material_mass#nomad_battery_space.schema_packages.{info.package_name}.{info.class_name}'
+                    ),
+                ),
+            )
+
         if info.class_name == 'ElectrolyteStock':
             menu.items.append(
                 MenuItemTerms(
@@ -345,6 +361,18 @@ def create_class_filter_menus(classes: list[ClassInfo]) -> dict[str, Menu]:
                         search_quantity=f'data.pressure#nomad_battery_space.schema_packages.{info.package_name}.{info.class_name}'
                     ),
                 ),
+                MenuItemHistogram(
+                    title='Active Material Mass (WE)',
+                    x=Axis(
+                        search_quantity=f'data.working_electrode_active_material_mass#nomad_battery_space.schema_packages.{info.package_name}.{info.class_name}'
+                    ),
+                ),
+                MenuItemHistogram(
+                    title='Separator Layers',
+                    x=Axis(
+                        search_quantity=f'data.separator_layers#nomad_battery_space.schema_packages.{info.package_name}.{info.class_name}'
+                    ),
+                ),
             ]
 
         if info.class_name == 'ElectrodeMaterial':
@@ -360,6 +388,16 @@ def create_class_filter_menus(classes: list[ClassInfo]) -> dict[str, Menu]:
                     ),
                 ),
             ]
+
+        if info.class_name == 'BS_Chemical':
+            menu.items.append(
+                MenuItemHistogram(
+                    title='Synthesis Yield',
+                    x=Axis(
+                        search_quantity=f'data.synthesis.yield_percent#nomad_battery_space.schema_packages.{info.package_name}.{info.class_name}'
+                    ),
+                ),
+            )
 
         class_filter_menus[info.class_name] = menu
 

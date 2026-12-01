@@ -25,7 +25,11 @@ def make_sample(sample_cls, parent_cls, ref_name, parent_thickness, own_thicknes
     )
     sample = sample_cls(name='sample', **{ref_name: parent})
     if own_thickness is not None:
-        sample.dimensions_and_weights = DimensionsAndWeights(thickness=own_thickness)
+        # Use the class the sample declares (ElectrodeSample has its own variant)
+        dims_cls = sample_cls.m_def.all_sub_sections[
+            'dimensions_and_weights'
+        ].sub_section.section_cls
+        sample.dimensions_and_weights = dims_cls(thickness=own_thickness)
     archive = EntryArchive(data=sample, metadata=EntryMetadata())
     normalize_all(archive)
     return sample
