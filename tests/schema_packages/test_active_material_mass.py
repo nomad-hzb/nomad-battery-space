@@ -7,6 +7,7 @@ from nomad.datamodel import EntryArchive, EntryMetadata
 from nomad_battery_space.apps.hzb_bat_search_app import class_filter_menus
 from nomad_battery_space.schema_packages.hzb_bs_assembly_package import (
     CoinCellBattery,
+    PouchCellBattery,
 )
 from nomad_battery_space.schema_packages.hzb_bs_package import (
     BatterySample,
@@ -20,7 +21,7 @@ from nomad_battery_space.schema_packages.utilities import (
     ElectrodeDimensionsAndWeights,
 )
 
-CELLS = [BatterySample, CoinCellBattery]
+CELLS = [BatterySample, CoinCellBattery, PouchCellBattery]
 
 
 def normalized(data):

@@ -5,7 +5,7 @@
 | ELN label | Class (`m_def`) |
 |---|---|
 | HZB Battery: Chemical | `nomad_battery_space.schema_packages.hzb_bs_package.BS_Chemical` |
-| HZB Battery: Electrode Material | `nomad_battery_space.schema_packages.hzb_bs_package.ElectrodeMaterial` |
+| HZB Battery: Electrode Material (deprecated, replaced by Chemical) | `nomad_battery_space.schema_packages.hzb_bs_package.ElectrodeMaterial` |
 | HZB Battery: Electrode Sheet | `nomad_battery_space.schema_packages.hzb_bs_package.ElectrodeSheet` |
 | HZB Battery: Electrolyte Stock | `nomad_battery_space.schema_packages.hzb_bs_package.ElectrolyteStock` |
 | HZB Battery: Separator Stock | `nomad_battery_space.schema_packages.hzb_bs_package.SeparatorStock` |
@@ -14,6 +14,7 @@
 | HZB Battery: Separator Sample | `nomad_battery_space.schema_packages.hzb_bs_package.SeparatorSample` |
 | HZB Battery: Generic Sample | `nomad_battery_space.schema_packages.hzb_bs_package.BatterySample` |
 | HZB Battery: Coin Cell | `nomad_battery_space.schema_packages.hzb_bs_assembly_package.CoinCellBattery` |
+| HZB Battery: Pouch Cell | `nomad_battery_space.schema_packages.hzb_bs_assembly_package.PouchCellBattery` |
 | HZB Battery: Measurement | `nomad_battery_space.schema_packages.hzb_bs_measurement_package.BS_Measurement` |
 
 ## Shared sections
@@ -30,9 +31,13 @@ Used by Electrode Sheet, Separator Stock, Electrode Sample and Separator Sample.
 | **mass** | g | Mass of the material. |
 | **shape** | | One of the [geometries](#geometry) below. |
 
+The Electrode Sample uses **Electrode Dimensions and Weights**: the same fields plus
+**active material mass** (g), the mass of the active material in the sample.
+
 ### Volume and weights
 
-Used by Electrode Material, Electrolyte Stock and Electrolyte Sample.
+Used by Chemical, Electrolyte Stock, Electrolyte Sample and the deprecated Electrode
+Material.
 
 | Field | Unit | Description |
 |---|---|---|
@@ -54,12 +59,13 @@ The **shape** of a sample is one of:
 **product info / supplier**, for bought items. Available in every entry type except
 Measurement.
 
-| Field | Unit |
+| Field | Unit / description |
 |---|---|
 | **product number** | |
 | **lot number** | |
 | **product volume** | mL |
 | **product weight** | g |
+| **product amount (pcs)** | Number of pieces, for products not sold by volume or weight, e.g. a pack of 100 separator sheets. |
 | **shipping date** | |
 | **opening date** | |
 | **supplier** | |

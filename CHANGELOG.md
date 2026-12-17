@@ -2,6 +2,25 @@
 
 All notable changes to this plugin will be documented in this file.
 
+## [0.3.0] - 2026-12-17
+
+> **Note on versioning:** From 0.3.0 on, the plugin follows [Semantic Versioning](https://semver.org/) strictly: new features (e.g. new entry types or quantities) increase the minor version, bug fixes the patch version. Releases 0.2.4–0.2.6 contained new features and changes to the data model but were released as patch versions; their version numbers are kept because released Oasis images refer to them.
+
+### Added
+- **Pouch cell**: New entry type `PouchCellBattery` ("HZB Battery: Pouch Cell") in `hzb_bs_assembly_package`, based on `BatterySample`
+- **Search App**: new "Pouch Cell" filter menu
+
+### Changed
+- **Documentation** updated to the data model of 0.2.6 and 0.3.0
+  - Chemical: purchased or made in-house, with input chemicals, synthesis (incl. yield) and processing; electrode sheets list all their components under `chemicals`
+  - Electrode Material described as deprecated (replaced by Chemical) and removed from overview, workflow and diagrams
+  - Links between entries: derived chemicals are linked via `chemicals` + `processing`, electrolyte and separator stocks via `precursors` + `processing`; extended list of chemical roles
+  - New fields: processing steps of electrode sheets and samples, active material mass (Electrode Dimensions and Weights), product amount
+  - Pouch cell added to the battery cell types
+
+### Fixed
+- **Dimensions and weights**: In the GUI, the subsection `dimensions_and_weights` no longer offers `ElectrodeDimensionsAndWeights` as a selectable subtype; both now derive from a common base `BaseDimensionsAndWeights`. The electrode variant is labeled "Electrode Dimensions and Weights"
+
 ## [0.2.6] - 2026-12-01
 
 ### Added

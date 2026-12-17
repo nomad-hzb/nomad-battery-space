@@ -33,6 +33,15 @@ classes: list[ClassInfo] = [
         True,
     ),
     ClassInfo(
+        'PouchCellBattery',
+        'Pouch Cell',
+        'hzb_bs_assembly_package',
+        False,
+        False,
+        False,
+        True,
+    ),
+    ClassInfo(
         'ElectrodeMaterial',
         'Electrode Material',
         'hzb_bs_package',
@@ -91,7 +100,7 @@ hzb_bat_search_app = App(
         include=[
             '*#nomad_battery_space.schema_packages.hzb_bs_assembly_package.CoinCellBattery',
             # '*#nomad_battery_space.schema_packages.hzb_bs_assembly_package.CylindricalCellBattery',
-            # '*#nomad_battery_space.schema_packages.hzb_bs_assembly_package.PouchCellBattery',
+            '*#nomad_battery_space.schema_packages.hzb_bs_assembly_package.PouchCellBattery',
             '*#nomad_battery_space.schema_packages.hzb_bs_package.Electrode',
             '*#nomad_battery_space.schema_packages.hzb_bs_package.ElectrodeSheet',
             '*#nomad_battery_space.schema_packages.hzb_bs_package.ElectrodeSample',

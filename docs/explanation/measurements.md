@@ -18,8 +18,8 @@ are stored as they are; their content is not read by the plugin.
 
 ## Which samples can be measured
 
-The **samples** list accepts every entry of the plugin: chemicals, electrode materials,
-electrode sheets, stocks, samples and cells. Intermediates created by
+The **samples** list accepts every entry of the plugin: chemicals, electrode sheets,
+stocks, samples and cells. Intermediates created by
 [processing](reference_model.md#derived-from-another-entry-precursors-and-processing)
 can therefore be measured, too.
 

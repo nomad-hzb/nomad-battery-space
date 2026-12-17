@@ -149,4 +149,145 @@ class CoinCellBattery(BatterySample):
             self.pressure = None
 
 
+class PouchCellBattery(BatterySample):
+    """
+    Pouch cell battery assembly with pouch-specific parameters.
+
+    Extends BatterySample with the outer pouch dimensions, the number of layers
+    in the cell stack and how the cell was assembled (by hand or by machine).
+
+    Unlike coin cells, the number of layers of a pouch cell counts all layers of
+    the cell stack (electrodes, current collectors, separator), not only the
+    separator layers. Therefore ``separator_layers`` is hidden and replaced by
+    ``number_of_layers``.
+    """
+
+    m_def = Section(
+        categories=[BatteryDataSpaceCategory],
+        links=[
+            'https://w3id.org/emmo/domain/battery#battery_392b3f47_d62a_4bd4_a819_b58b09b8843a'
+        ],
+        label='HZB Battery: Pouch Cell',
+        a_eln={
+            'label': 'HZB Battery: Pouch Cell',
+            'entry_type': 'PouchCell',
+            'hide': [
+                'pure_substance',
+                'elemental_composition',
+                'description',
+                'separator_layers',
+            ],
+            'properties': {
+                'order': [
+                    'lab_id',
+                    'name',
+                    'datetime',
+                    'assembly',
+                    'stack_type',
+                    'number_of_layers',
+                    'pouch_length',
+                    'pouch_width',
+                    'pouch_height',
+                    'working_electrode',
+                    'working_electrode_active_material_mass',
+                    'counter_electrode',
+                    'reference_electrode',
+                    'separator',
+                    'electrolyte',
+                    'procedure_sketch',
+                    'aggregated_elements',
+                    'product_info',
+                ],
+                'order_default': [
+                    'substance_identifiers',
+                ],
+            },
+        },
+        a_template=dict(
+            substance_identifiers=dict(),
+            assembly='manual',
+        ),
+    )
+
+    # ---- Pouch Cell Specific Parameters ----
+
+    AssemblyEnum = Enum(['manual', 'semi-automatic', 'automatic'])
+    assembly = Quantity(
+        type=AssemblyEnum,
+        description=(
+            'How the cell was assembled (stacking/winding, sealing, filling):\n'
+            '- manual: all steps by hand\n'
+            '- semi-automatic: some steps by machine, e.g. machine stacking '
+            'with manual sealing\n'
+            '- automatic: assembled on a pilot or production line'
+        ),
+        a_eln={
+            'component': 'EnumEditQuantity',
+            'label': 'assembly',
+            'default': 'manual',
+        },
+    )
+
+    stack_type = Quantity(
+        type=str,
+        description=(
+            'Arrangement of electrodes and separator in the pouch:\n'
+            '- stacked: single electrode sheets stacked with separator sheets\n'
+            '- Z-folded: electrode sheets placed into a Z-folded separator\n'
+            '- wound: electrodes and separator wound into a flat jelly roll'
+        ),
+        a_eln=dict(
+            component='EnumEditQuantity',
+            label='stack type',
+            props=dict(suggestions=['stacked', 'Z-folded', 'wound']),
+        ),
+    )
+
+    number_of_layers = Quantity(
+        type=int,
+        description=(
+            'Number of layers in the cell stack, counted through the thickness '
+            'of the cell (electrodes, current collectors and separator).'
+        ),
+        a_eln={
+            'component': 'NumberEditQuantity',
+            'label': 'number of layers',
+            'props': {'minValue': 1},
+        },
+    )
+
+    pouch_length = Quantity(
+        type=float,
+        unit='mm',
+        description='Outer length of the pouch.',
+        a_eln={
+            'component': 'NumberEditQuantity',
+            'label': 'pouch length',
+            'defaultDisplayUnit': 'mm',
+        },
+    )
+
+    pouch_width = Quantity(
+        type=float,
+        unit='mm',
+        description='Outer width of the pouch.',
+        a_eln={
+            'component': 'NumberEditQuantity',
+            'label': 'pouch width',
+            'defaultDisplayUnit': 'mm',
+        },
+    )
+
+    pouch_height = Quantity(
+        type=float,
+        unit='mm',
+        description='Outer height (thickness) of the pouch.',
+        a_eln={
+            'component': 'NumberEditQuantity',
+            'label': 'pouch height',
+            'defaultDisplayUnit': 'mm',
+        },
+    )
+
+
 m_package.__init_metainfo__()

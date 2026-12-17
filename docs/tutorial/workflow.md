@@ -10,7 +10,7 @@ cell) and **link each entry to the entries it was made from**.
 
 ```mermaid
 flowchart LR
-    C[Chemical] --> S["Stock<br/>(Electrode Material, Electrode Sheet,<br/>Electrolyte Stock, Separator Stock)"]
+    C[Chemical] --> S["Stock<br/>(Electrode Sheet, Electrolyte Stock,<br/>Separator Stock)"]
     S --> SA["Sample<br/>(Electrode, Electrolyte,<br/>Separator Sample)"]
     SA --> CELL[Battery Cell]
     M[Measurement] -. "can be linked to any entry" .-> S
@@ -51,14 +51,14 @@ entries that already exist:
 | Step | Entry type | Links to |
 |---|---|---|
 | 1 | **Chemical**: purchased or synthesized substances | – |
-| 2 | **Electrode Material**, **Electrolyte Stock**, **Separator Stock** | Chemicals |
-| 3 | **Electrode Sheet** | Electrode Materials (and Chemicals) |
+| 2 | **Electrolyte Stock**, **Separator Stock** | Chemicals |
+| 3 | **Electrode Sheet** | Chemicals (active material, binder, conductive agent, ...) |
 | 4 | **Electrode Sample**, **Electrolyte Sample**, **Separator Sample** | The sheet or stock they were cut or taken from |
 | 5 | **Battery cell**, e.g. Coin Cell | Electrode, Electrolyte and Separator Samples |
 | 6 | **Measurement** | Any of the entries above |
 
 You do not need every step for every cell. A bought electrode sheet, for example, can be
-created directly without electrode materials, and a bought electrolyte without chemicals.
+created directly without chemicals, and so can a bought electrolyte.
 
 !!! tip "Reuse existing entries"
     Chemicals, stocks and sheets are usually used for many cells. Create them once and
@@ -101,7 +101,7 @@ not only to a cell. See [Measurements](../explanation/measurements.md).
 
 Use the **Battery Data Space Search** app to find entries, e.g. by entry type, lab ID,
 project name or chemical elements. Because the elements are passed on along the links,
-a cell can also be found by the elements of its electrode materials.
+a cell can also be found by the elements of the chemicals in its electrodes.
 
 ## Where to go next
 
