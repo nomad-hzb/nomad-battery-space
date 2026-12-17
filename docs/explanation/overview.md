@@ -1,8 +1,8 @@
 # Data Model Overview
 
 The `nomad-battery-space` plugin documents battery research along the way a cell is
-actually built in the lab: from purchased chemicals, via synthesized materials and cast
-sheets, to the pieces that go into a cell, and finally to the assembled cell and the
+actually built in the lab: from purchased or self-made chemicals, via cast sheets and
+mixed stocks, to the pieces that go into a cell, and finally to the assembled cell and the
 measurements done on it.
 
 Every step is its own ELN entry. Entries are connected by **references**, so each cell can
@@ -17,7 +17,6 @@ flowchart LR
         CH[Chemical]
 
         subgraph Stock ["Stock (batch level)"]
-            EM[Electrode Material]
             ES[Electrode Sheet]
             EL[Electrolyte Stock]
             SE[Separator Stock]
@@ -31,12 +30,10 @@ flowchart LR
 
         CELL[Battery Cell]
 
-        CH --> EM
+        CH -. made from .-> CH
         CH --> ES
         CH --> EL
         CH --> SE
-        EM --> ES
-        EM -. processing .-> EM
         EL -. processing .-> EL
         SE -. processing .-> SE
         ES -- cut from --> EDS
@@ -55,9 +52,12 @@ The model has three levels:
 
 | Level | Entry types | What it represents |
 |---|---|---|
-| **Chemical** | [Chemical](component_types.md#chemical) | A substance bought from a supplier, the starting point of every chain. |
-| **Stock** | [Electrode Material](component_types.md#electrode-material), [Electrode Sheet](component_types.md#electrode-sheet), [Electrolyte Stock](component_types.md#electrolyte-stock), [Separator Stock](component_types.md#separator-stock) | A batch that is synthesized, mixed or bought once and used for many cells. |
+| **Chemical** | [Chemical](component_types.md#chemical) | A substance bought from a supplier or made in-house (e.g. an active material, a binder solution), the starting point of every chain. |
+| **Stock** | [Electrode Sheet](component_types.md#electrode-sheet), [Electrolyte Stock](component_types.md#electrolyte-stock), [Separator Stock](component_types.md#separator-stock) | A batch that is synthesized, mixed or bought once and used for many cells. |
 | **Sample** | [Electrode Sample](component_types.md#electrode-sample), [Electrolyte Sample](component_types.md#electrolyte-sample), [Separator Sample](component_types.md#separator-sample) | The individual piece that goes into one cell: a punched electrode, a dosed amount of electrolyte, a cut separator. |
+
+The former *Electrode Material* is replaced by the chemical and only kept for existing
+entries, see [Electrode Material (deprecated)](component_types.md#electrode-material).
 
 On top of these, the [battery cell](cell_assembly_types.md) entries combine the samples
 into an assembled cell: either the generic battery sample or a specialized type for a
@@ -81,8 +81,8 @@ the chain.
   sample cut from it. Properties are stored in one place.
 - **Traceability by reference.** Entries point to their inputs. The links are listed in
   [Links between entries](reference_model.md).
-- **Derived samples keep their type.** A spray-dried electrode material is again an
-  electrode material, linked to its precursor by a
+- **Derived samples keep their type.** A spray-dried active material is again a
+  chemical, a dried electrolyte again an electrolyte stock, linked to the original by a
   [processing](reference_model.md#derived-from-another-entry-precursors-and-processing)
   step. This way, intermediates can be measured too.
 - **Bought or made.** Every stock and sample can either be made in the lab (with

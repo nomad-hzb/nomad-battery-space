@@ -5,8 +5,7 @@ A NOMAD plugin for documenting battery research at HZB.
 ## Introduction
 
 `nomad-battery-space` provides ELN entries for the whole preparation chain of a battery
-cell: from purchased chemicals, via synthesized electrode materials, cast electrode
-sheets, electrolyte and separator stocks, to the electrode, electrolyte and separator
+cell: from purchased or self-made chemicals, via cast electrode sheets, electrolyte and separator stocks, to the electrode, electrolyte and separator
 samples that are assembled into a cell. Measurement data can be attached to every step.
 
 All entries are linked, so each cell can be traced back to the materials it was made
