@@ -1,0 +1,11 @@
+data:
+  m_def: nomad_battery_space.schema_packages.hzb_bs_assembly_package.PouchCellBattery
+  lab_id: PC_001
+  name: pouch_cell_01
+  datetime: 2026-01-15T10:30:00Z
+  assembly: semi-automatic
+  stack_type: wound
+  number_of_layers: 13
+  pouch_length: 60
+  pouch_width: 40
+  pouch_height: 4.5

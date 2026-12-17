@@ -14,6 +14,7 @@
 | HZB Battery: Separator Sample | `nomad_battery_space.schema_packages.hzb_bs_package.SeparatorSample` |
 | HZB Battery: Generic Sample | `nomad_battery_space.schema_packages.hzb_bs_package.BatterySample` |
 | HZB Battery: Coin Cell | `nomad_battery_space.schema_packages.hzb_bs_assembly_package.CoinCellBattery` |
+| HZB Battery: Pouch Cell | `nomad_battery_space.schema_packages.hzb_bs_assembly_package.PouchCellBattery` |
 | HZB Battery: Measurement | `nomad_battery_space.schema_packages.hzb_bs_measurement_package.BS_Measurement` |
 
 ## Shared sections

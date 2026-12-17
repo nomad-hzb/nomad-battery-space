@@ -375,6 +375,41 @@ def create_class_filter_menus(classes: list[ClassInfo]) -> dict[str, Menu]:
                 ),
             ]
 
+        if info.class_name == 'PouchCellBattery':
+            menu.items += [
+                MenuItemTerms(
+                    search_quantity=f'data.assembly#nomad_battery_space.schema_packages.{info.package_name}.{info.class_name}',
+                    title='Assembly',
+                    options=5,
+                ),
+                MenuItemTerms(
+                    search_quantity=f'data.stack_type#nomad_battery_space.schema_packages.{info.package_name}.{info.class_name}',
+                    title='Stack Type',
+                    options=5,
+                ),
+                MenuItemHistogram(
+                    title='Number of Layers',
+                    x=Axis(
+                        search_quantity=f'data.number_of_layers#nomad_battery_space.schema_packages.{info.package_name}.{info.class_name}'
+                    ),
+                ),
+                *[
+                    MenuItemHistogram(
+                        title=f'Pouch {dim.capitalize()}',
+                        x=Axis(
+                            search_quantity=f'data.pouch_{dim}#nomad_battery_space.schema_packages.{info.package_name}.{info.class_name}'
+                        ),
+                    )
+                    for dim in ('length', 'width', 'height')
+                ],
+                MenuItemHistogram(
+                    title='Active Material Mass (WE)',
+                    x=Axis(
+                        search_quantity=f'data.working_electrode_active_material_mass#nomad_battery_space.schema_packages.{info.package_name}.{info.class_name}'
+                    ),
+                ),
+            ]
+
         if info.class_name == 'ElectrodeMaterial':
             menu.items += [
                 # not working

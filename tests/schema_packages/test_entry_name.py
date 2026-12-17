@@ -4,6 +4,7 @@ from nomad.datamodel import EntryArchive, EntryMetadata
 
 from nomad_battery_space.schema_packages.hzb_bs_assembly_package import (
     CoinCellBattery,
+    PouchCellBattery,
 )
 from nomad_battery_space.schema_packages.hzb_bs_measurement_package import (
     BS_Measurement,
@@ -31,6 +32,7 @@ ENTRY_CLASSES = [
     SeparatorSample,
     BatterySample,
     CoinCellBattery,
+    PouchCellBattery,
     BS_Measurement,
 ]
 
